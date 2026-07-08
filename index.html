@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MonMoteur | Next-Gen 3D Engine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#05070c',
+                        panelBg: '#0b0f19',
+                        neonBlue: '#00f0ff',
+                        neonPurple: '#9d00ff',
+                        epicBg: '#121212',
+                        epicCard: '#202020',
+                        epicGreen: '#00df89',
+                        epicBlue: '#007dfe'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .neon-border {
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+        }
+        .neon-border:hover {
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
+            border-color: rgba(0, 240, 255, 1);
+        }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        /* Motif de fond techno */
+        .grid-bg {
+            background-image: linear-gradient(rgba(255,255,255,0.01) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-gray-100 font-sans antialiased grid-bg">
+
+    <header class="border-b border-gray-900 bg-darkBg/80 backdrop-blur-md sticky top-0 z-50 px-6 py-4 flex justify-between items-center">
+        <div class="font-mono font-bold text-lg tracking-wider text-glow text-neonBlue">
+            MON_MOTEUR_v1.0
+        </div>
+        <nav class="space-x-6 text-xs uppercase tracking-widest text-gray-400">
+            <a href="#architecture" class="hover:text-neonBlue transition">[ Architecture ]</a>
+            <a href="#epic-store" class="hover:text-epicBlue text-epicBlue font-bold transition">[ Magasin Jeux ]</a>
+            <a href="#terminal" class="hover:text-neonPurple transition">[ Console ]</a>
+            <a href="#telecharger" class="hover:text-neonBlue transition font-bold text-neonBlue">[ Obtenir ]</a>
+        </nav>
+    </header>
+
+    <section class="max-w-5xl mx-auto px-6 pt-12 pb-6 text-center relative">
+        <div class="absolute top-10 left-1/2 -translate-x-1/2 w-72 h-72 bg-neonBlue/10 rounded-full blur-3xl pointer-events-none"></div>
+        <h1 class="text-5xl font-black tracking-tight text-white uppercase mb-4 relative z-10">
+            Moteur Graphique <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonBlue to-neonPurple">C++ / OpenGL</span>
+        </h1>
+        <p class="text-gray-400 max-w-2xl mx-auto text-sm leading-relaxed relative z-10">
+            Pas de fioritures. Un pipeline C++ pur couplé à la puissance d'OpenGL pour un rendu matériel brut et sans latence[cite: 4].
+        </p>
+    </section>
+
+    <section id="architecture" class="max-w-5xl mx-auto px-6 py-6">
+        <div class="bg-panelBg rounded p-6 font-mono text-xs overflow-hidden border border-gray-900 neon-border">
+            <div class="text-gray-500 uppercase tracking-wider mb-4 flex items-center gap-2">
+                <span class="w-2 h-2 bg-neonBlue rounded-full"></span> FILE_SYSTEM_STRUCTURE [cite: 4]
+            </div>
+            <pre class="leading-relaxed text-gray-300 overflow-x-auto">
+MonMoteur/ [cite: 4]
+├── <span class="text-neonPurple">CMakeLists.txt</span>        <span class="text-gray-600">// Ordonnanceur du build global</span> [cite: 4, 8]
+├── <span class="text-white">README.md</span>             <span class="text-gray-600">// Manifeste technique</span> [cite: 4]
+├── <span class="text-gray-500">external/</span>             <span class="text-gray-600">// Dépendances graphiques (GLFW, GLM, GLAD...)</span> [cite: 4, 8]
+├── <span class="text-yellow-500">shaders/</span>              <span class="text-gray-600">// GPU Programs Input</span> [cite: 4]
+│   ├── basic.frag        <span class="text-gray-500">// Pixel Color Processing</span> [cite: 4, 6]
+│   └── basic.vert        <span class="text-gray-500">// Vertex Math & Geometry Layout</span> [cite: 4, 5]
+└── <span class="text-neonBlue">src/</span>                  <span class="text-gray-600">// C++ Execution Layer</span> [cite: 4]
+    ├── Shader.h          <span class="text-gray-500">// Abstraction & Parsing GLSL</span> [cite: 4]
+    └── main.cpp          <span class="text-gray-500">// Main Loop, Context & Framebuffers</span> [cite: 4, 8]</pre>
+        </div>
+    </section>
+
+    <section id="epic-store" class="max-w-5xl mx-auto px-6 py-12 border-t border-gray-900 mt-6">
+        <div class="flex items-center justify-between mb-8">
+            <div class="flex items-center space-x-3">
+                <div class="w-2 h-6 bg-epicBlue"></div>
+                <h2 class="text-2xl font-black uppercase tracking-tight text-white">Vitrines Multi-Jeux (Epic Launcher)</h2>
+            </div>
+            <span class="text-[11px] font-mono font-bold bg-epicBlue/10 text-epicBlue px-3 py-1 rounded border border-epicBlue/20 uppercase tracking-widest animate-pulse">
+                STREAMING REFRESH ACTIF
+            </span>
+        </div>
+
+        <div class="bg-panelBg rounded-2xl border border-gray-900 p-6 mb-12 neon-border">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-[10px] font-mono font-bold text-epicGreen bg-epicGreen/10 px-2 py-0.5 rounded border border-epicGreen/20 uppercase tracking-wider">// VITRINE DE JEUX EN DIRECT (FLUIDE NON-STOP)</span>
+                    <h3 id="game-title" class="text-xl font-black text-white uppercase mt-1">EA SPORTS FC Context</h3>
+                    <p id="game-desc" class="text-gray-400 text-xs mt-0.5">Rendu photoréaliste haute fidélité avec calcul poussé des textures de pelouse et ombres dynamiques.</p>
+                </div>
+                
+                <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                    <button onclick="selectGame(0)" id="btn-0" class="bg-epicBlue text-white font-bold px-3 py-1.5 rounded border border-epicBlue transition-all">EA FC</button>
+                    <button onclick="selectGame(1)" id="btn-1" class="bg-zinc-900 text-gray-400 font-bold px-3 py-1.5 rounded border border-zinc-800 hover:text-white transition-all">eFootball</button>
+                    <button onclick="selectGame(2)" id="btn-2" class="bg-zinc-900 text-gray-400 font-bold px-3 py-1.5 rounded border border-zinc-800 hover:text-white transition-all">DLS</button>
+                    <button onclick="selectGame(3)" id="btn-3" class="bg-zinc-900 text-gray-400 font-bold px-3 py-1.5 rounded border border-zinc-800 hover:text-white transition-all">Cyberpunk</button>
+                    <button onclick="selectGame(4)" id="btn-4" class="bg-zinc-900 text-gray-400 font-bold px-3 py-1.5 rounded border border-zinc-800 hover:text-white transition-all">Mecha</button>
+                    <button onclick="selectGame(5)" id="btn-5" class="bg-zinc-900 text-gray-400 font-bold px-3 py-1.5 rounded border border-zinc-800 hover:text-white transition-all">Survie</button>
+                    <button onclick="selectGame(6)" id="btn-6" class="bg-zinc-900 text-gray-400 font-bold px-3 py-1.5 rounded border border-zinc-800 hover:text-white transition-all">Synthwave</button>
+                </div>
+            </div>
+
+            <div class="relative rounded-xl overflow-hidden aspect-video md:h-[400px] w-full border border-zinc-800 bg-zinc-950">
+                <img id="game-main-img" src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=1600&auto=format&fit=crop" 
+                     alt="Vitrine de Jeux" 
+                     class="w-full h-full object-cover opacity-90 transition-none">
+                <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-black/10 to-transparent"></div>
+                
+                <span id="game-badge" class="absolute top-4 right-4 bg-black/85 font-mono text-[10px] text-epicGreen font-bold px-2.5 py-1 rounded border border-epicGreen/30 uppercase tracking-widest text-glow">
+                    RENDER: SHADER_CORE_FC
+                </span>
+
+                <div class="absolute bottom-6 left-6">
+                    <p class="text-gray-400 text-[10px] uppercase font-mono tracking-wider">État actuel du pipeline graphique :</p>
+                    <p id="game-tech-log" class="text-epicGreen font-mono text-xs mt-0.5">VBO & VAO synchronisés avec le tampon principal du viewport (main.cpp).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="telecharger" class="max-w-5xl mx-auto px-6 py-16 border-t border-gray-900 mt-6 relative z-10">
+        <div class="flex items-center space-x-3 mb-10">
+            <div class="w-2 h-6 bg-neonBlue"></div>
+            <h2 class="text-3xl font-black uppercase tracking-tight text-white relative z-10">Obtenir le Moteur</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-8 relative z-10">
+            <div class="bg-panelBg neon-border p-8 rounded flex flex-col justify-between transition-all duration-300 hover:scale-[1.02]">
+                <div>
+                    <div class="text-xs font-bold text-neonBlue mb-2">// OBTENIR LE MOTEUR</div>
+                    <h3 class="text-xl font-bold text-white mb-3 uppercase tracking-tight text-glow">Télécharger l'archive complète</h3>
+                    <p class="text-xs text-gray-400 font-sans leading-relaxed">
+                        Récupérez l'intégralité des sources du moteur `MonMoteur` , incluant le `CMakeLists.txt`[cite: 1, 8], le `README.md` , le dossier `external/` , ainsi que tous les shaders  et fichiers sources C++[cite: 1, 2, 4].
+                    </p>
+                </div>
+                <div class="mt-8 text-center">
+                    <a href="telechargements/MonMoteur.zip" download class="inline-block px-8 py-4 bg-neonBlue text-darkBg rounded hover:bg-cyan-300 transition shadow-lg shadow-neonBlue/20 text-xs tracking-wider uppercase font-bold transform hover:scale-105">
+                        Télécharger (ZIP) 
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-panelBg neon-border p-8 rounded flex flex-col justify-between transition-all duration-300 hover:scale-[1.02]">
+                <div>
+                    <div class="text-xs font-bold text-neonPurple mb-2">// DÉPÔT DE CODE SOURCING</div>
+                    <h3 class="text-xl font-bold text-white mb-3 uppercase tracking-tight text-glow">Accéder au Code Source</h3>
+                    <p class="text-xs text-gray-400 font-sans leading-relaxed">
+                        Parcourez directement les fichiers sources comme `main.cpp`[cite: 1, 2, 4] ou `Shader.h`[cite: 1, 2, 4], les shaders `basic.vert` [cite: 1, 4] et `basic.frag`[cite: 1, 4], et contribuez au développement sur le dépôt en ligne.
+                    </p>
+                </div>
+                <div class="mt-8 text-center">
+                    <a href="https://github.com/votre_utilisateur/MonMoteur" target="_blank" class="inline-block px-8 py-4 bg-gray-900 text-gray-300 rounded border border-gray-800 hover:border-gray-700 transition text-xs tracking-wider uppercase font-bold transform hover:scale-105">
+                        Voir sur GitHub 
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="terminal" class="max-w-3xl mx-auto px-6 py-6 mb-24 border-t border-gray-900 pt-12 mt-12">
+        <h2 class="text-sm font-bold tracking-widest uppercase text-center text-white mb-6 animate-pulse">// COMPILATION COMMANDES [cite: 4]</h2>
+        <div class="bg-panelBg border border-gray-900 rounded p-4 text-xs space-y-3 font-mono neon-border">
+            <div>
+                <p class="text-gray-500 mb-1"># Step 01: Générer l'arbre de build via CMake</p>
+                <div class="bg-black/40 p-2.5 rounded text-neonBlue border border-black flex justify-between items-center">
+                    <code>cmake -B build -DCMAKE_BUILD_TYPE=Release</code>
+                </div>
+            </div>
+            <div>
+                <p class="text-gray-500 mb-1"># Step 02: Compiler les sources C++</p>
+                <div class="bg-black/40 p-2.5 rounded text-neonBlue border border-black flex justify-between items-center">
+                    <code>cmake --build build</code>
+                </div>
+            </div>
+            <div>
+                <p class="text-gray-500 mb-1"># Step 03: Exécuter l'instance du moteur</p>
+                <div class="bg-black/40 p-2.5 rounded text-neonPurple border border-black flex justify-between items-center">
+                    <code>./build/MonMoteur</code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-gray-900 py-8 text-center text-xs text-gray-600 font-mono uppercase tracking-wider bg-black/30 relative z-10">
+        &copy; 2026 MON_MOTEUR CORE LABS. ALL GRAPHICS NATIVELY PROCESSED.
+    </footer>
+
+    <script>
+        // Catalogue complet et varié de jeux (Foot, Action, Mecha, Cyberpunk, Course, Survie)
+        const totalGamesList = [
+            {
+                title: "EA SPORTS FC Engine",
+                desc: "Simulation de football AAA. Rendu photoréaliste haute fidélité avec textures de pelouse 4K.",
+                badge: "FOOTBALL : EA FC CONTEXT",
+                log: "VBO & VAO synchronisés avec le tampon principal (main.cpp).",
+                img: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=1600&auto=format&fit=crop"
+            },
+            {
+                title: "eFootball (PES) Concept",
+                desc: "Simulation de football pro. Éclairage nocturne complexe et comportement volumétrique des projecteurs.",
+                badge: "FOOTBALL : eFOOTBALL GLSL",
+                log: "L'attribut couleur du shader de fragment (basic.frag) est interpolé pour la diffusion.",
+                img: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1600&auto=format&fit=crop"
+            },
+            {
+                title: "DLS (Dream League Soccer)",
+                desc: "Rendu de match ultra-rapide optimisé pour architectures mobiles et configurations légères.",
+                badge: "FOOTBALL : MOBILE ENGINE",
+                log: "Calculs matriciels allégés sur les sommets 3D pour préserver les ressources GPU.",
+                img: "https://images.unsplash.com/photo-1544698310-74ea9d1c8258?q=80&w=1600&auto=format&fit=crop"
+            },
+            {
+                title: "Neon Pipeline Cyber",
+                desc: "FPS Action de science-fiction dans un univers Cyberpunk saturé de néons volumétriques.",
+                badge: "SCI-FI : CYBERPUNK 3D",
+                log: "Instancing massif de structures lumineuses via les shaders natifs.",
+                img: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=1600&auto=format&fit=crop"
+            },
+            {
+                title: "Iron Vanguard: Protocol",
+                desc: "Jeu d'action de Mechas géants. Destruction dynamique de structures et impacts physiques.",
+                badge: "ACTION : MECHA CORE",
+                log: "Système de particules calculé sur le GPU pour les étincelles de blindage.",
+                img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1600&auto=format&fit=crop"
+            },
+            {
+                title: "Dead Horizon: Outpost",
+                desc: "Jeu de survie en monde ouvert. Rendu de forêts massives et gestion dynamique de la météo.",
+                badge: "SURVIE : OPEN WORLD",
+                log: "Streaming dynamique de textures en mémoire tampon graphique.",
+                img: "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?q=80&w=1600&auto=format&fit=crop"
+            },
+            {
+                title: "Retro Horizon Grid",
+                desc: "Jeu de course de voitures de sport style Synthwave des années 80 sous projecteurs fluorescents.",
+                badge: "ARCADE : SYNTHWAVE RACE",
+                log: "Calcul du post-processing de bloom en temps réel dans le fragment shader.",
+                img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=1600&auto=format&fit=crop"
+            }
+        ];
+
+        let currentIndex = 0;
+        let rotationTimer;
+
+        // Met à jour la zone d'affichage de manière instantanée sans fondu noir
+        function refreshDisplay(index) {
+            const currentItem = totalGamesList[index];
+            
+            // Assignation immédiate du texte et des images (aucun écran noir)
+            const mainImg = document.getElementById('game-main-img');
+            if (mainImg) mainImg.src = currentItem.img;
+            
+            const title = document.getElementById('game-title');
+            if (title) title.innerText = currentItem.title;
+            
+            const desc = document.getElementById('game-desc');
+            if (desc) desc.innerText = currentItem.desc;
+            
+            const badge = document.getElementById('game-badge');
+            if (badge) badge.innerText = currentItem.badge;
+            
+            const techLog = document.getElementById('game-tech-log');
+            if (techLog) techLog.innerText = currentItem.log;
+
+            // Mise à jour visuelle sélective des boutons
+            for (let i = 0; i < totalGamesList.length; i++) {
+                const buttonElement = document.getElementById(`btn-${i}`);
+                if (buttonElement) {
+                    if (i === index) {
+                        buttonElement.className = "bg-epicBlue text-white font-bold px-3 py-1.5 rounded border border-epicBlue transition-all";
+                    } else {
+                        buttonElement.className = "bg-zinc-900 text-gray-400 font-bold px-3 py-1.5 rounded border border-zinc-800 hover:text-white transition-all";
+                    }
+                }
+            }
+        }
+
+        // Fait tourner les images à l'infini sans jamais s'arrêter
+        function autoCycle() {
+            currentIndex = (currentIndex + 1) % totalGamesList.length;
+            refreshDisplay(currentIndex);
+        }
+
+        // Action manuelle si l'utilisateur clique sur un bouton
+        function selectGame(index) {
+            currentIndex = index;
+            refreshDisplay(currentIndex);
+            
+            // Relance immédiatement le cycle pour que ça continue de défiler à la suite
+            clearInterval(rotationTimer);
+            rotationTimer = setInterval(autoCycle, 2500);
+        }
+
+        // Lancement initial (Changement d'image automatique toutes les 2.5 secondes de façon infinie)
+        rotationTimer = setInterval(autoCycle, 2500);
+    </script>
+
+</body>
+</html>
